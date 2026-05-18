@@ -1,0 +1,4 @@
+## 2024-05-18 - Open Mail Relay in Contact Form
+**Vulnerability:** The contact form's `send_mail` functionality sent emails directly to the user-provided email address instead of an internal address. An attacker could exploit this to use the application as an open mail relay, sending spam or phishing emails to arbitrary recipients using the application's email infrastructure.
+**Learning:** Even simple contact forms must carefully validate and control the destination email addresses. Using user input directly for the recipient address (`[email]`) turns the application into a tool for malicious actors.
+**Prevention:** Always hardcode or securely configure the recipient email addresses for system-generated outbound messages (e.g., sending to `settings.EMAIL_HOST_USER` or a dedicated support email). Include the user-provided contact details within the body of the message rather than using them in the To/From headers.
