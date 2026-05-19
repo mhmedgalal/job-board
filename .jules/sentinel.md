@@ -1,0 +1,4 @@
+## 2024-05-19 - Open Mail Relay in Contact Form
+**Vulnerability:** The contact form in `contact/views.py` used the user-provided `email` field as the recipient list in `send_mail()`. This allowed attackers to use the application to send arbitrary spam emails from the application's domain to any email address.
+**Learning:** Never trust user input for the recipient of an email unless it's for sending an automated response to *that specific user* (and even then, rate limits should be applied). Contact forms should send emails to the application's admin (`settings.EMAIL_HOST_USER` or `settings.DEFAULT_FROM_EMAIL`), not the sender.
+**Prevention:** Always hardcode the recipient of internal contact form submissions to an internal email address. Include the user's email in the message body or as the `Reply-To` header instead.
