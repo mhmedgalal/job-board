@@ -25,6 +25,8 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
+FRONTEND_URL = os.environ.get('FRONTEND_URL')
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get('CSRF_TRUSTED_ORIGINS', 'https://*').split(',')
