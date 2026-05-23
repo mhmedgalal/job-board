@@ -1,0 +1,4 @@
+## 2024-05-23 - Fix Host Header Injection in Password Reset
+**Vulnerability:** The password reset endpoint in `accounts/view_api.py` generated links using `request.get_host()`, which reads the unvalidated HTTP Host header. An attacker could intercept or forge this header, causing the reset password email to contain a malicious link pointing to an attacker-controlled domain.
+**Learning:** System-generated URLs in emails must use a trusted, securely configured source of truth rather than depending on potentially user-controlled request headers. This is especially critical for sensitive operations like password resets where leaking tokens leads directly to account takeover.
+**Prevention:** Rely on securely defined environment variables or constants within the configuration (e.g., `FRONTEND_URL` in `settings.py`) for absolute URL generation in outbound communication to ensure they cannot be manipulated via request headers.

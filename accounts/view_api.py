@@ -17,11 +17,6 @@ from .models import Profile
 from .serializers import SingUpSerializer, userSerializers
 
 
-def get_current_host(request):
-    protocol = 'https' if request.is_secure() else 'http'
-    return f'{protocol}://{request.get_host()}/'
-
-
 class ForgotPasswordThrottle(AnonRateThrottle):
     scope = 'forgot_password'
 
@@ -154,7 +149,10 @@ def forgot_password(request):
     profile.reset_password_expires = expire_date
     profile.save(update_fields=['reset_password_token', 'reset_password_expires'])
 
-    link = f"{get_current_host(request)}api/reset-password/{token}/"
+    frontend_url = getattr(settings, 'FRONTEND_URL', 'http://localhost:8000/')
+    if not frontend_url.endswith('/'):
+        frontend_url += '/'
+    link = f"{frontend_url}api/reset-password/{token}/"
     body = f'Your reset password link is: {link}\nThis link will expire in 10 minutes.'
 
     try:
