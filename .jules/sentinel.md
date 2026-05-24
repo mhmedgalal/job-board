@@ -1,0 +1,4 @@
+## 2024-05-24 - Host Header Injection in Password Reset
+**Vulnerability:** The password reset endpoint uses `request.get_host()` to build absolute links for reset tokens. This allows an attacker to manipulate the `Host` header, generating a password reset link pointing to their own malicious domain, leading to token hijack.
+**Learning:** Always use a predefined, trusted configuration variable (like `FRONTEND_URL`) to generate absolute URLs in emails, rather than relying on user-controlled headers like `Host`.
+**Prevention:** Configure a `FRONTEND_URL` setting from the environment, and use it over `request.get_host()` when constructing absolute URLs for email templates.
