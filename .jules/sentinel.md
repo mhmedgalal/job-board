@@ -1,0 +1,4 @@
+## 2024-05-25 - Prevent Host Header Injection in Password Reset
+**Vulnerability:** The password reset flow uses `request.get_host()` to construct the reset link. This is vulnerable to Host Header Injection. An attacker could craft a malicious request with a forged `Host` header, causing the application to generate a password reset email pointing to the attacker's domain, thereby stealing the user's reset token.
+**Learning:** Using `request.get_host()` for generating sensitive links is inherently insecure unless strictly validated, as the `Host` header can be manipulated by the client. It's safer to rely on a static configuration for the frontend domain or strictly enforce `ALLOWED_HOSTS`.
+**Prevention:** Construct absolute URLs using a known, trusted domain configured in the application's settings (e.g., `settings.FRONTEND_URL`) instead of relying on the request's `Host` header.
