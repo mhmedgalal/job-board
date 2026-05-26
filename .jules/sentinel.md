@@ -1,0 +1,4 @@
+## 2024-05-26 - [High] Fix Host Header Injection in Password Reset Links
+**Vulnerability:** The password reset flow constructs links by extracting the hostname from the incoming request's `Host` header (`request.get_host()`). With a permissive `ALLOWED_HOSTS` configuration (e.g., `localhost,127.0.0.1,*`), an attacker can send a malicious `Host` header to generate and send a password reset link pointing to their controlled server.
+**Learning:** `request.get_host()` and `request.build_absolute_uri()` are unsafe when `ALLOWED_HOSTS` contains wildcards or cannot strictly validate all incoming hosts. The framework will blindly trust the header.
+**Prevention:** Construct absolute URLs utilizing a trusted environment variable (`FRONTEND_URL`) instead of deriving the host from user-provided HTTP headers, especially for sensitive operations like password reset tokens.
