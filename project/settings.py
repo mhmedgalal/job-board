@@ -177,3 +177,6 @@ if not DEBUG:
     SECURE_HSTS_PRELOAD = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
     X_FRAME_OPTIONS = 'DENY'
+
+# Safe URL for generating links (e.g., in emails)
+FRONTEND_URL = os.environ.get('FRONTEND_URL', None)
