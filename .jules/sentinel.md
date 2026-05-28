@@ -1,0 +1,4 @@
+## 2025-05-28 - Host Header Injection in Password Reset Links
+**Vulnerability:** The password reset link generation relied solely on the `Host` header from the request to construct the reset URL (`request.get_host()`). This is vulnerable to Host Header Injection. An attacker could send a password reset request for a user with a manipulated `Host` header pointing to an attacker-controlled server. The user would receive a password reset link to the attacker's server, leaking the password reset token if clicked.
+**Learning:** Relying on the `Host` header for security-sensitive links (like password resets) without validation is a critical security vulnerability.
+**Prevention:** Configure a dedicated URL for the frontend in environment variables (e.g., `FRONTEND_URL`) and use this configured variable to construct absolute URLs instead of dynamically reading the `Host` header.
