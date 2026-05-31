@@ -1,0 +1,4 @@
+## 2024-05-31 - [Host Header Injection in Password Reset]
+**Vulnerability:** The password reset flow in `accounts/view_api.py` relied on `request.get_host()` to construct the password reset link URL. If an attacker crafts a malicious HTTP `Host` header, they could cause the application to send a password reset email to the user with a link pointing to an attacker-controlled server. When the user clicks the link, the attacker captures the password reset token, leading to an account takeover.
+**Learning:** Never trust the HTTP `Host` header when constructing sensitive URLs like password reset links or OAuth callbacks. The `Host` header is fully controllable by the client.
+**Prevention:** Always use a centrally configured, trusted base URL (e.g., from an environment variable like `FRONTEND_URL` or `settings.SITE_URL`) to build sensitive links.
