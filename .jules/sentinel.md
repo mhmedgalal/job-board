@@ -1,0 +1,4 @@
+## 2025-06-03 - Open Mail Relay in Contact Form
+**Vulnerability:** The application was vulnerable to an Open Mail Relay attack through the contact form endpoint (`contact/views.py`). The endpoint directly passed an attacker-controlled `email` parameter as the `recipient_list` in the `send_mail` function.
+**Learning:** Never pass unsanitized user input directly to the recipient list of email dispatch functions, as this allows malicious actors to use the application's email servers to send spam or phishing emails anonymously, damaging domain reputation.
+**Prevention:** Hardcode the recipient address for internal notifications (e.g., to site administrators) and inject the user's email into the message body or the `reply-to` header instead.
