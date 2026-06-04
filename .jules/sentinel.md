@@ -1,0 +1,4 @@
+## 2024-06-04 - Fix Host Header Injection in Password Reset Links
+**Vulnerability:** The password reset endpoint generated absolute URLs for reset links using `request.get_host()`. This allowed attackers to manipulate the `Host` header in their HTTP request, causing the application to email users password reset links pointing to attacker-controlled domains.
+**Learning:** Depending entirely on `request.get_host()` without proper validation or overriding mechanisms in sensitive URLs like password resets introduces Host Header Injection vulnerabilities. In a Django REST framework context where email sends often utilize absolute URLs, an explicit frontend URL configuration must be used.
+**Prevention:** Use a dedicated environment variable (e.g., `FRONTEND_URL`) to explicitly define the base URL for the frontend application. Construct sensitive links using this trusted configuration instead of implicitly trusting the `Host` header from the client request.

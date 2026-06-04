@@ -18,6 +18,8 @@ from .serializers import SingUpSerializer, userSerializers
 
 
 def get_current_host(request):
+    if getattr(settings, 'FRONTEND_URL', None):
+        return f"{settings.FRONTEND_URL.rstrip('/')}/"
     protocol = 'https' if request.is_secure() else 'http'
     return f'{protocol}://{request.get_host()}/'
 
