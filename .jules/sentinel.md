@@ -1,0 +1,4 @@
+## 2024-06-11 - Open Mail Relay in Contact Form
+**Vulnerability:** The contact form logic in `contact/views.py` passed the user-provided `email` input directly to the `recipient_list` argument of `send_mail()`. This allowed attackers to use the application to send spam or phishing emails to arbitrary email addresses. Additionally, the `subject` field lacked newline cleaning, enabling Email Header Injection.
+**Learning:** In contact forms, user-provided emails must only be used in the message body or headers (e.g., `Reply-To`). The recipient list must always be a trusted internal email address.
+**Prevention:** Hardcode the destination email address (or use a settings variable like `DEFAULT_FROM_EMAIL`) in the `recipient_list`. Do not trust user inputs for critical function parameters like email recipients. Strip newlines from subjects.
