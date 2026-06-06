@@ -1,0 +1,4 @@
+## 2025-03-08 - Prevent Host Header Injection in Password Resets
+**Vulnerability:** The password reset flow in `accounts/view_api.py` dynamically generated reset links using `request.get_host()`. This allowed a Host Header Injection attack where a malicious user could spoof the `Host` header, causing the backend to send a legitimate user a password reset link pointing to an attacker-controlled domain.
+**Learning:** Depending solely on user-supplied input (like the HTTP Host header) to construct absolute URLs for sensitive operations (such as password resets) creates a significant security risk, allowing account takeover via token leakage.
+**Prevention:** Always use a trusted, statically configured environment variable (like `FRONTEND_URL`) as the base for constructing absolute URLs sent in emails. The system should gracefully fall back to the dynamic host only if safe or explicitly permitted, or better yet, strictly validate the `Host` header using `ALLOWED_HOSTS`.
