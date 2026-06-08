@@ -1,0 +1,4 @@
+## 2024-05-15 - Hardcoded SECRET_KEY Fallback
+**Vulnerability:** `project/settings.py` contained a hardcoded fallback string for `SECRET_KEY` if the `DJANGO_SECRET_KEY` environment variable was not set. This poses a CRITICAL risk, as `SECRET_KEY` is used for cryptographic signing in Django (sessions, password resets). If the default is used in production, attackers can forge session cookies and easily take over admin accounts.
+**Learning:** Hardcoding secrets or providing insecure default fallbacks in source code inevitably leads to those fallbacks being leaked and exploited in production. If a secret is required to run the application, the application must crash or fail to start when the secret is absent, rather than silently using a compromised default.
+**Prevention:** Always access required secrets using strict environment variable lookups (e.g., `os.environ['SECRET_KEY']` instead of `os.environ.get('SECRET_KEY', 'default')`) to ensure fail-fast behavior.
