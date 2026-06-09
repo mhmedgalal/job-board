@@ -1,0 +1,4 @@
+## 2024-05-24 - [Fix Open Mail Relay in Contact Form]
+**Vulnerability:** The contact form allowed users to submit any `email` and `subject`/`message` which were then passed to `send_mail()` as the recipient. This allowed attackers to use the form as an Open Mail Relay, essentially sending spam/phishing emails to any arbitrary email address using the server's email credentials.
+**Learning:** Never pass user-supplied input directly as the recipient list of `send_mail()` (unless verifying the user owns the email, such as in password resets).
+**Prevention:** Hardcode the recipient to the admin email address (`settings.EMAIL_HOST_USER`) and the sender to the system email address (`settings.DEFAULT_FROM_EMAIL`), and instead include the user-supplied email within the body of the message.
