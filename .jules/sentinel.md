@@ -1,0 +1,4 @@
+## 2024-05-23 - Hardcoded Secret and Open Mail Relay
+**Vulnerability:** The application had a hardcoded fallback for `DJANGO_SECRET_KEY` in `settings.py` and an Open Mail Relay vulnerability in `contact/views.py` where the contact form sent emails directly to the user-provided email address instead of the site administrator.
+**Learning:** Hardcoded default secrets can lead to insecure deployments if environment variables are not set. Open Mail Relays allow attackers to use the application to send spam by providing arbitrary recipient email addresses.
+**Prevention:** Always require critical secrets to be set via environment variables (e.g., using `os.environ['SECRET_KEY']` which raises a `KeyError` if missing). Send system-generated emails to trusted administrative addresses and use the user-provided email in the message body or `reply_to` header.
