@@ -1,0 +1,4 @@
+## 2025-06-13 - [CRITICAL] Fix Open Mail Relay Vulnerability
+**Vulnerability:** The contact form accepted the recipient email directly from user input (`request.POST.get('email')`) and used it in the `recipient_list` argument of `send_mail()`. This creates an Open Mail Relay vulnerability, allowing malicious actors to use the application to send arbitrary emails (like spam or phishing) using the site's email server.
+**Learning:** Never pass user-controlled input directly into the destination list for system emails. The user input should only control the contents of the email body, not the routing.
+**Prevention:** Hardcode the destination addresses for contact forms to the site administrators (e.g., `settings.EMAIL_HOST_USER` or `settings.DEFAULT_FROM_EMAIL`). Include the user's email only in the body of the message. Ensure `from_email` uses an authorized sending domain.
