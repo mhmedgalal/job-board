@@ -7,11 +7,15 @@ def contact(request):
         subject = request.POST.get('subject')
         email = request.POST.get('email')
         message = request.POST.get('message')
+        # SECURITY FIX: Prevent Open Mail Relay by sending to the site admin, not the user-provided email
+        recipient = settings.EMAIL_HOST_USER if getattr(settings, 'EMAIL_HOST_USER', None) else settings.DEFAULT_FROM_EMAIL
+        full_message = f"Contact request from {email}:\n\n{message}"
+
         send_mail(
             subject,
-            message,
+            full_message,
             settings.EMAIL_HOST_USER,
-            [email],
+            [recipient],
             fail_silently=False,
         )
     return render(request, 'contact/contact.html')

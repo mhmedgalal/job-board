@@ -1,0 +1,4 @@
+## 2024-06-18 - Open Mail Relay in Contact Form
+**Vulnerability:** The contact form (`contact/views.py`) took the user-provided `email` field from the POST request and used it as the recipient address in the Django `send_mail` function.
+**Learning:** This implementation allowed attackers to use the application as an open mail relay or spam bot. They could POST arbitrary messages with any recipient email, and the server would deliver them from the application's email address, causing reputational damage and spamming issues.
+**Prevention:** Always send system-generated emails to a controlled, internal address (like `settings.EMAIL_HOST_USER` or `settings.DEFAULT_FROM_EMAIL`). Do not allow user input to specify the `recipient_list` in `send_mail` for general-purpose forms like contact forms. Include the user's email inside the body of the message instead.
