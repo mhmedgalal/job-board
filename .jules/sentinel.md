@@ -1,0 +1,4 @@
+## 2025-03-08 - Fix Hardcoded Django Secret Key
+**Vulnerability:** A hardcoded `django-insecure-...` fallback for `SECRET_KEY` was found in `project/settings.py`. This means if `DJANGO_SECRET_KEY` is not explicitly set in the environment, the app would start with a known, insecure secret. This exposes the app to critical risks like session hijacking or cryptographic attacks.
+**Learning:** Hardcoded secrets and fallback default values in code can be mistakenly deployed to production environments, especially in starter templates or auto-generated code, circumventing explicit configuration.
+**Prevention:** Remove fallback secret keys entirely. Configure the application to crash on startup (e.g., using `os.environ['KEY']` which raises `KeyError`) when required security parameters are missing, ensuring insecure defaults are never used.
