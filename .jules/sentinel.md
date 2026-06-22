@@ -1,0 +1,4 @@
+## 2024-05-18 - [CRITICAL] Fix hardcoded secret key
+**Vulnerability:** The `DJANGO_SECRET_KEY` environment variable in `project/settings.py` had a hardcoded default fallback string: `'django-insecure-u34t+nf9#1$mjel%2eu#8f@o=o0lg9zu*(n-92%enir8y8hz1l'`.
+**Learning:** Hardcoded fallback values for sensitive keys can lead to vulnerable setups if operators neglect to configure real secrets in deployment environments. This can result in predictable secrets and expose the application to session hijacking or cryptographic attacks.
+**Prevention:** Avoid providing fallback values for sensitive environment variables in application settings. Instead, ensure that the application fails fast and crashes on startup (e.g., throwing a `KeyError`) when an expected secret environment variable is missing. This explicitly forces developers and operators to correctly provision necessary secrets.
