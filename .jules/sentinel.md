@@ -1,0 +1,4 @@
+## 2024-05-24 - Prevent Open Mail Relay in Contact Form
+**Vulnerability:** The contact form allowed users to provide an arbitrary email address in the `recipient_list` when calling `send_mail`. This could be exploited by an attacker to send spam or phishing emails through the application's email infrastructure (Open Mail Relay vulnerability).
+**Learning:** Never trust user input to populate the `recipient_list` of an email sent by the application's credentials. User input should only dictate the message content, not the destination, unless specifically verified or intended (e.g., password resets sent only to verified user emails).
+**Prevention:** Always hardcode internal notification emails (e.g., admin notifications) using environment variables like `settings.DEFAULT_FROM_EMAIL`. Include the user's provided email address within the body of the message if needed.

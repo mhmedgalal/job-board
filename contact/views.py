@@ -7,11 +7,20 @@ def contact(request):
         subject = request.POST.get('subject')
         email = request.POST.get('email')
         message = request.POST.get('message')
+
+        # Format the message to include the sender's email
+        full_message = f"From: {email}\n\nMessage:\n{message}"
+
+        # 🛡️ Security Fix: Prevent Open Mail Relay
+        # Do not use user-provided email in recipient_list
+        # Send to DEFAULT_FROM_EMAIL to alert admin, not to an arbitrary address
+        recipient = getattr(settings, 'DEFAULT_FROM_EMAIL', 'admin@example.com')
+
         send_mail(
             subject,
-            message,
+            full_message,
             settings.EMAIL_HOST_USER,
-            [email],
+            [recipient],
             fail_silently=False,
         )
     return render(request, 'contact/contact.html')
