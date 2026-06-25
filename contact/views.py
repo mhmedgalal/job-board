@@ -7,11 +7,17 @@ def contact(request):
         subject = request.POST.get('subject')
         email = request.POST.get('email')
         message = request.POST.get('message')
+
+        # Prevent Open Mail Relay by putting the user email in the body
+        # and sending the email to an internal address.
+        full_message = f"Message from {email}:\n\n{message}"
+        to_email = getattr(settings, 'DEFAULT_FROM_EMAIL', 'noreply@example.com')
+
         send_mail(
             subject,
-            message,
+            full_message,
             settings.EMAIL_HOST_USER,
-            [email],
+            [to_email],
             fail_silently=False,
         )
     return render(request, 'contact/contact.html')

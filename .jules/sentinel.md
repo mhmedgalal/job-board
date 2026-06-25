@@ -1,0 +1,4 @@
+## 2026-06-25 - Fix Open Mail Relay in Contact Form
+**Vulnerability:** The contact form view (`contact/views.py`) took the `email` from the POST request (user input) and directly used it in the `recipient_list` of the `send_mail` function. This created an Open Mail Relay, allowing attackers to use the application to send arbitrary emails (like spam or phishing) to any address they provided in the form.
+**Learning:** Never trust user input for the destination of system-generated emails. While the email should probably go to the site admins, using user input in the `recipient_list` parameter of `send_mail` allows unauthenticated users to abuse the server's email functionality.
+**Prevention:** Always use internal, trusted email addresses (e.g., `settings.DEFAULT_FROM_EMAIL` or `settings.ADMIN_EMAIL`) for the `recipient_list` in contact forms. The user's email address should only be included in the body of the message.
