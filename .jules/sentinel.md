@@ -1,0 +1,4 @@
+## 2025-07-01 - Remove hardcoded fallback secret key
+**Vulnerability:** The Django `SECRET_KEY` setting had an insecure, hardcoded fallback string in `project/settings.py` (`os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-...')`). If the environment variable wasn't set, the app would run using the insecure fallback, exposing it to potential attacks like session hijacking or CSRF bypass.
+**Learning:** Hardcoded secrets and fallback values for secrets present a significant risk. Even in development code, these can be accidentally deployed, leading to critical vulnerabilities. The application should always fail early if necessary secrets are not provided.
+**Prevention:** Always require secrets to be passed via environment variables or secret management systems without any fallback in code. E.g., use `os.environ['DJANGO_SECRET_KEY']` which intentionally raises a `KeyError` if absent.
