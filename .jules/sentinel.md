@@ -1,0 +1,4 @@
+## 2024-06-25 - Open Mail Relay in contact view
+**Vulnerability:** The contact view (`contact/views.py`) is sending an email where the recipient is set to the user-provided `email` field. This is an open mail relay vulnerability, where a malicious user could use our contact form to send emails to *any* address they want, potentially leading to spam or phishing attacks originating from our server.
+**Learning:** We need to ensure that the user-provided email is only used in the body of the email or in the `Reply-To` header, not as the main recipient (`recipient_list`). The recipient should be a hardcoded internal email address.
+**Prevention:** Never use user input directly as the recipient email address for system-generated emails like contact forms. Always use an internal system address (e.g., `settings.DEFAULT_FROM_EMAIL` or `settings.EMAIL_HOST_USER`) and place the user's email in the message body.
