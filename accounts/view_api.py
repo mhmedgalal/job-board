@@ -72,17 +72,15 @@ def update_user(request):
     if new_username and User.objects.filter(username__iexact=new_username).exclude(id=user.id).exists():
         return Response({'username': ['This username is already in use.']}, status=status.HTTP_400_BAD_REQUEST)
 
+    if data.get('password'):
+        return Response(
+            {'password': ['Please use the change_password endpoint to update your password.']},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
     for field in ('first_name', 'last_name', 'email', 'username'):
         if field in data:
             setattr(user, field, data[field])
-
-    if data.get('password'):
-        if len(data['password']) < 8:
-            return Response(
-                {'password': ['Password must be at least 8 characters long.']},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        user.set_password(data['password'])
 
     user.save()
     return Response(userSerializers(user).data, status=status.HTTP_200_OK)

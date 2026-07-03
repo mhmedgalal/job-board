@@ -1,0 +1,4 @@
+## 2024-03-22 - [HIGH] Fix auth bypass in update_user API
+**Vulnerability:** The `update_user` endpoint in `accounts/view_api.py` allowed users to change their password via a PATCH request without verifying their current password.
+**Learning:** This auth bypass existed because the password field was treated like other profile fields (first_name, last_name, etc.) without requiring the user to prove knowledge of their current password, allowing account takeover if a user's session was compromised.
+**Prevention:** Sensitive fields like passwords should always be handled by dedicated endpoints (like `change_password`) that enforce security requirements such as verifying the current password before applying changes. The general `update_user` endpoint should explicitly reject attempts to modify the password.
