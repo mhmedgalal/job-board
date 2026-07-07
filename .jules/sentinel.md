@@ -1,0 +1,4 @@
+## 2025-07-07 - Open Mail Relay vulnerability in Contact View
+**Vulnerability:** The contact form sent emails directly to the user-provided email address in the `recipient_list` argument of Django's `send_mail` function. This makes the system susceptible to an Open Mail Relay vulnerability, allowing malicious actors to use the application to send spam or phishing emails with the domain's reputation.
+**Learning:** Never pass untrusted, user-provided inputs to the recipient field of automated outbound emails.
+**Prevention:** Always use internal or verified system addresses (e.g. `settings.DEFAULT_FROM_EMAIL`) for the `recipient_list`. When relaying user-submitted forms to internal teams, prepend or append the user's email inside the body of the message, leaving system defaults for the transport metadata.
